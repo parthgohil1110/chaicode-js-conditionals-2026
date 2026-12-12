@@ -29,6 +29,53 @@
  * @param {number} serviceRating - Service rating from 1 to 5
  * @returns {{ tipPercentage: number, tipAmount: number, totalAmount: number } | null}
  */
+
 export function calculateTip(billAmount, serviceRating) {
-  // Your code here
+
+  if (
+    billAmount <= 0 ||
+    !Number.isInteger(serviceRating) ||
+    serviceRating < 1 ||
+    serviceRating > 5
+  ) {
+    return null;
+  }
+
+  let percentage;
+
+  switch (serviceRating) {
+    case 1:
+      percentage = 5;
+      break;
+
+    case 2:
+      percentage = 10;
+      break;
+
+    case 3:
+      percentage = 15;
+      break;
+
+    case 4:
+      percentage = 20;
+      break;
+
+    case 5:
+      percentage = 25;
+      break;
+
+    default:
+      return null;
+  }
+
+  let tip = Number((billAmount * percentage / 100).toFixed(2));
+
+  let total = Number((billAmount + tip).toFixed(2));
+
+  return {
+    tipPercentage: percentage,
+    tipAmount: tip,
+    totalAmount: total
+  };
 }
+

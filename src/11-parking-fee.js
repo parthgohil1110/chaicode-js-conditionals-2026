@@ -33,5 +33,38 @@
  * @returns {number} Parking fee or -1 for invalid input
  */
 export function calculateParkingFee(hours, vehicleType) {
-  // Your code here
+  if (hours <= 0) return -1;
+
+  hours = Math.ceil(hours);
+
+  let bill = 0;
+  switch (vehicleType) {
+    case "motorcycle":
+      bill = 3;
+      hours--;
+      bill += (hours * 2);
+      if (bill >= 18) return 18;
+      return bill;
+      break;
+
+    case "car":
+      bill = 5;
+      hours--;
+      bill += (hours * 3);
+      if (bill >= 30) return 30;
+      return bill;
+      break;
+
+    case "bus":
+      bill = 10;
+      hours--;
+      bill += (hours * 7);
+      if (bill >= 60) return 60;
+      return bill;
+      break;
+
+    default:
+      return -1;
+      break;
+  }
 }

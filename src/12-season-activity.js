@@ -31,5 +31,24 @@
  * @returns {{ season: string, activity: string } | null}
  */
 export function getSeasonActivity(month, temperature) {
-  // Your code here
+  if (month < 1 || month > 12) return null;
+
+  let season;
+
+  if (month == 12 || month == 1 || month == 2) season = "Winter";
+  else if (month >= 3 && month <= 5) season = "Spring";
+  else if (month >= 6 && month <= 8) season = "Summer";
+  else season = "Autumn";
+
+  console.log(season);
+
+  if (season == "Winter" && temperature < 0) return { season: season, activity: "skiing" };
+  else if (season == "Winter" && temperature >= 0) return { season: season, activity: "ice skating" };
+  else if (season == "Spring" && temperature > 20) return { season: season, activity: "hiking" }
+  else if (season == "Spring" && temperature <= 20) return { season: season, activity: "museum visit" }
+  else if (season == "Summer" && temperature > 35) return { season: season, activity: "swimming" }
+  else if (season == "Summer" && temperature <= 35) return { season: season, activity: "cycling" }
+  else if (season == "Autumn" && temperature > 15) return { season: season, activity: "nature walk" }
+  else if (season == "Autumn" && temperature <= 15) return { season: season, activity: "reading at a cafe" }
+
 }
